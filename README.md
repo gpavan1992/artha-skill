@@ -2,7 +2,7 @@
 
 Eight instruction-only skills that help Claude answer questions about Indian mutual funds, NSE and BSE stocks, company financials, news, fund overlap, capital-gains tax and card spending, with the silent data traps already written in.
 
-[Quick start](#quick-start) · [Skills](#the-eight-skills) · [What it runs](#what-this-plugin-runs-and-connects-to) · [Data sources](#data-sources) · [Limits](#limits-of-this-edition)
+[Try asking](#try-asking) · [Skills](#the-eight-skills) · [What it runs](#what-this-plugin-runs-and-connects-to) · [Data sources](#data-sources) · [Limits](#limits-of-this-edition)
 
 > [!NOTE]
 > Artha is an independent open-source project. It is not affiliated with, endorsed by or maintained by Anthropic, AMFI, NSE, BSE, Yahoo or any fund house.
@@ -30,15 +30,14 @@ A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells
 
 This is the instruction-only edition for the Claude directory. The plugin itself runs nothing on your machine.
 
-## Quick start
+## Try asking
 
-1. Add Artha from the Claude plugin directory.
-2. Ask in plain language, for example:
-   - "Is the NSE open on Tuesday, and what is Infosys's P/E?"
-   - "How did my funds do this week?"
-   - "What would it cost in tax to sell 200 units of my ELSS fund today?"
-   - "Do my funds hold the same stocks?"
-3. Optional: give Claude your own holdings, tax lots or rules. The skills ship with invented sample files in each `references/` folder to show the format.
+- "Is the NSE open on Tuesday, and what is Infosys's P/E?"
+- "How did my funds do this week?"
+- "What would it cost in tax to sell 200 units of my ELSS fund today?"
+- "Do my funds hold the same stocks?"
+
+You can also give Claude your own holdings, tax lots or rules. The skills come with invented sample files in each `references/` folder to show the format.
 
 Claude needs web access to reach the public sites listed under [Data sources](#data-sources).
 
