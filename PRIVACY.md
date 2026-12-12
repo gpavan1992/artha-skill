@@ -18,14 +18,14 @@ When you ask a question, Claude may read public websites to answer it. A request
 
 | Service | Used by | What is sent |
 |---|---|---|
-| mfapi.in | navigator | A fund name for search, a scheme code and a date range |
+| MFAPI (a free Indian mutual fund NAV service) | navigator | A fund name for search, a scheme code and a date range |
 | Yahoo Finance | ticker, navigator, analyst | A ticker or index symbol, a currency pair, or a company name for lookup |
-| Google News (news.google.com) | pulse | A company name in a news search |
-| niftyindices.com | scout | An index name, to read its constituent list |
+| Google News | pulse | A company name in a news search |
+| Nifty Indices (NSE's index provider) | scout | An index name, to read its constituent list |
 
 ## Third parties
 
-Those services run their own systems and have their own privacy policies. Artha does not control them. Check their terms before relying on or redistributing their data.
+The exact web hosts are listed in the README. Those services run their own systems and have their own privacy policies. Artha does not control them. Check their terms before relying on or redistributing their data.
 
 ## Age
 
@@ -33,4 +33,4 @@ Artha is a tool for analysing investments and is not intended for people under 1
 
 ## Questions
 
-Open an issue at https://github.com/gpavan1992/artha-skill/issues. For security problems, see [SECURITY.md](SECURITY.md).
+Open an issue on the project's GitHub page, linked from the README. For security problems, see [SECURITY.md](SECURITY.md).

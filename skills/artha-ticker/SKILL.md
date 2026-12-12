@@ -28,7 +28,7 @@ If `regularMarketTime` is more than 5 days old, the symbol may be suspended, del
 
 ## Is the market open?
 
-NSE equity: Monday to Friday, normal session 09:15 to 15:30 IST (pre-open 09:00 to 09:08). Closed on weekends and on the dates in `references/nse-holidays.json` (2026 loaded; special sessions such as Muhurat trading are listed there too). Work out the current IST time yourself. If the year is not in the file, say the holiday list is unavailable, assume weekends only, and tell the user to confirm on nseindia.com. Always tell the user to confirm a date they plan around on nseindia.com.
+NSE equity: Monday to Friday, normal session 09:15 to 15:30 IST (pre-open 09:00 to 09:08). Closed on weekends and on the dates in `references/nse-holidays.json` (2026 loaded; special sessions such as Muhurat trading are listed there too). Work out the current IST time yourself. If the year is not in the file, say the holiday list is unavailable, assume weekends only, and tell the user to confirm on the NSE website. Always tell the user to confirm a date they plan around on the NSE website.
 
 ## How to report
 

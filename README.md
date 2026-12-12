@@ -28,11 +28,11 @@ A wrong number that looks right is worse than an error. The rule is the same eve
 
 A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells Claude when to use it, which free public sources to read, how to do the arithmetic, and which traps to watch for. You ask in plain language; Claude picks the skill. No account, no login, no API key.
 
-This is the instruction-only edition for the Claude directory. Nothing is installed or run from this plugin.
+This is the instruction-only edition for the Claude directory. The plugin itself runs nothing on your machine.
 
 ## Quick start
 
-1. Install the plugin from the Claude plugin directory.
+1. Add Artha from the Claude plugin directory.
 2. Ask in plain language, for example:
    - "Is the NSE open on Tuesday, and what is Infosys's P/E?"
    - "How did my funds do this week?"
@@ -84,12 +84,7 @@ Yahoo and Google endpoints are public but unofficial. They can change or rate-li
 
 Claude fetches the public data and computes the numbers itself, so it is slower and less repeatable than a tested script, and results depend on whether your Claude can reach the data sites. It screens about 15 stocks at a time and does not read official NSE filings. xray only sees each fund's disclosed top holdings, and the skill says how much is covered.
 
-The full edition, with tested Python scripts, caches and CI, is on the `main` branch and installs from GitHub:
-
-```
-claude plugin marketplace add gpavan1992/artha-skill
-claude plugin install artha-skill@artha
-```
+A separate full edition, with tested Python scripts, caches and CI, lives on the `main` branch of the GitHub repository.
 
 ## Safety
 

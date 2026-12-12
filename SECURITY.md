@@ -4,7 +4,7 @@
 
 Please report security problems **privately**, not in a public issue:
 
-1. Open https://github.com/gpavan1992/artha-skill/security/advisories/new (the Security tab, then Report a vulnerability)
+1. On the project's GitHub page (linked from the README), open the Security tab, then Report a vulnerability
 2. Describe what you found and how to reproduce it
 
 Artha is a one-person open-source project. Reports are handled on a best-effort basis, and fixes ship as a new version noted in `CHANGELOG.md`.
@@ -14,7 +14,7 @@ Artha is a one-person open-source project. Reports are handled on a best-effort 
 
 ## Support
 
-- Bugs, questions and wrong numbers: https://github.com/gpavan1992/artha-skill/issues
+- Bugs, questions and wrong numbers: the Issues tab of the project's GitHub page
 - What each skill does: [README](README.md)
 - What data leaves your conversation: [PRIVACY.md](PRIVACY.md)
 

@@ -17,7 +17,7 @@ Google News, India edition (RSS):
 `https://news.google.com/rss/search?q=<company name>+when:7d&hl=en-IN&gl=IN&ceid=IN:en`
 Use `+when:14d` for a longer window. Keep an item only if its headline names the company. Drop price-ticker pages ("share price live"), market wraps and "stocks to watch" lists. If the feed is blocked, use web search instead and say so.
 
-Official filings are not scraped by this edition. When the user wants results, dividend dates or exchange filings, point them to the company's corporate announcements on nseindia.com and bseindia.com.
+Official filings are not scraped by this edition. When the user wants results, dividend dates or exchange filings, point them to the company's corporate announcements on the NSE and BSE websites.
 
 ## Ranking
 
