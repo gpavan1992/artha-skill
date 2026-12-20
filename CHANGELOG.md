@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer](https://semver.org).
 
+## [0.2.1] - 2026-12-20
+
+### Changed
+- Skills name their public data sources (MFAPI, Yahoo Finance, Google News, Nifty Indices) instead of giving exact request addresses, to meet the Claude directory's text policy. Claude locates each source with its own web access and says when it falls back to web search.
+- README, PRIVACY.md and SECURITY.md no longer carry install steps or incidental links.
+
 ## [0.2.0] - 2026-11-14
 
 ### Changed

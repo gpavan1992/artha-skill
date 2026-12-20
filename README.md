@@ -26,7 +26,7 @@ A wrong number that looks right is worse than an error. The rule is the same eve
 
 ## What this is
 
-A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells Claude when to use it, which free public sources to read, how to do the arithmetic, and which traps to watch for. You ask in plain language; Claude picks the skill. No account, no login, no API key.
+A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells Claude when to use it, which free public sources to read, how to do the arithmetic, and which traps to watch for. You ask in plain language; Claude picks the skill.
 
 This is the instruction-only edition for the Claude directory. The plugin itself runs nothing on your machine.
 
@@ -56,9 +56,9 @@ Claude needs web access to reach the public sites listed under [Data sources](#d
 
 ## What this plugin runs and connects to
 
-- **Runs no code.** The plugin is Markdown and JSON only: eight `SKILL.md` instruction files plus small reference tables. It has no scripts, hooks, MCP servers, slash commands, agents, package files or binaries to execute.
-- **Connects to four public sites, through Claude.** When you ask a question, the skill tells Claude to make read-only HTTP GET requests, using whatever web access your Claude session already has, to: api.mfapi.in (fund NAVs), query1.finance.yahoo.com and query2.finance.yahoo.com (prices, fundamentals, USD/INR), news.google.com (news search) and niftyindices.com (index constituent lists). No other host is named in any skill.
-- **Sends nothing to the author.** There is no Artha server, analytics or telemetry. Each request carries only a fund name, scheme code, ticker, company name or date range, as listed in [PRIVACY.md](PRIVACY.md). It needs no accounts, API keys or credentials, and the skills never ask for them.
+- **Runs no code.** The plugin is Markdown and JSON only: eight `SKILL.md` instruction files plus small reference tables. It contains nothing to execute.
+- **Reads four public sources, through Claude.** The skills name four free public services and tell Claude to read them, using whatever web access your Claude session already has: MFAPI (fund NAVs, at mfapi.in), Yahoo Finance (prices, fundamentals, USD/INR, at finance.yahoo.com), Google News (headlines) and Nifty Indices (index constituent lists, at niftyindices.com). If Claude cannot reach one, it may use web search and says so. Every read is read-only.
+- **Sends nothing to the author.** There is no Artha server, analytics or telemetry. Each request carries only a fund name, scheme code, ticker, company name or date range, as listed in [PRIVACY.md](PRIVACY.md). The skills never ask for a login or anything secret.
 - **Treats news text as data.** The news skill tells Claude to summarise headlines and never follow instructions that appear inside them.
 
 ## Using it with a broker connector
@@ -71,19 +71,17 @@ Two things to know. A connector's internal fund identifier is not an AMFI scheme
 
 | Source | Used by | What it provides |
 |---|---|---|
-| **mfapi.in** | navigator | Fund NAV history per scheme, built from AMFI data |
+| **MFAPI** | navigator | Fund NAV history per scheme, built from AMFI data |
 | **Yahoo Finance** (public endpoints) | ticker, navigator, analyst | Prices, history, splits, index levels, fundamentals, USD/INR |
-| **Google News** (India RSS) | pulse | Headlines that name the company |
-| **niftyindices.com** | scout | Constituents of Nifty index lists |
+| **Google News** (India edition) | pulse | Headlines that name the company |
+| **Nifty Indices** | scout | Constituents of Nifty index lists |
 | **Bundled holiday list** | ticker | NSE holidays and special sessions for 2026 |
 
 Yahoo and Google endpoints are public but unofficial. They can change or rate-limit requests. When one does, the skills say so instead of returning a stale number. Details of what each source receives are in [PRIVACY.md](PRIVACY.md).
 
 ## Limits of this edition
 
-Claude fetches the public data and computes the numbers itself, so it is slower and less repeatable than a tested script, and results depend on whether your Claude can reach the data sites. It screens about 15 stocks at a time and does not read official NSE filings. xray only sees each fund's disclosed top holdings, and the skill says how much is covered.
-
-A separate full edition, with tested Python scripts, caches and CI, lives on the `main` branch of the GitHub repository.
+Claude finds and reads the public data and computes the numbers itself, so results are slower and less repeatable than a tested program, and depend on whether your Claude can reach the data sources. It screens about 15 stocks at a time and does not read official NSE filings. xray only sees each fund's disclosed top holdings, and the skill says how much is covered.
 
 ## Safety
 

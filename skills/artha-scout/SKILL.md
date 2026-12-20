@@ -13,7 +13,7 @@ Fetch data for **at most about 15 stocks per run**; each one needs several calls
 
 ## Universe
 
-Official constituent lists (CSV with company, industry, symbol, ISIN): `https://www.niftyindices.com/IndexConstituent/<file>.csv` where file is `ind_nifty50list`, `ind_niftynext50list`, `ind_nifty100list`, `ind_nifty200list`, `ind_nifty500list`, `ind_niftymidcap150list` or `ind_niftysmallcap100list`. Or use the symbols the user gives.
+The official constituent lists published by Nifty Indices (NSE's index provider) give company, industry, symbol and ISIN for the Nifty 50, Next 50, 100, 200, 500, Midcap 150 and Smallcap 100. Or use the symbols the user gives.
 
 ## The rules are the user's
 
