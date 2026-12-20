@@ -2,7 +2,7 @@
 
 Eight instruction-only skills that help Claude answer questions about Indian mutual funds, NSE and BSE stocks, company financials, news, fund overlap, capital-gains tax and card spending, with the silent data traps already written in.
 
-[Try asking](#try-asking) · [Skills](#the-eight-skills) · [What it runs](#what-this-plugin-runs-and-connects-to) · [Data sources](#data-sources) · [Limits](#limits-of-this-edition)
+[Try asking](#try-asking) · [Skills](#the-eight-skills) · [What it reads](#what-the-skills-read) · [Data sources](#data-sources) · [Limits](#limits-of-this-edition)
 
 > [!NOTE]
 > Artha is an independent open-source project. It is not affiliated with, endorsed by or maintained by Anthropic, AMFI, NSE, BSE, Yahoo or any fund house.
@@ -28,7 +28,7 @@ A wrong number that looks right is worse than an error. The rule is the same eve
 
 A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells Claude when to use it, which free public sources to read, how to do the arithmetic, and which traps to watch for. You ask in plain language; Claude picks the skill.
 
-This is the instruction-only edition for the Claude directory. The plugin itself runs nothing on your machine.
+This is the instruction-only edition for the Claude directory.
 
 ## Try asking
 
@@ -38,8 +38,6 @@ This is the instruction-only edition for the Claude directory. The plugin itself
 - "Do my funds hold the same stocks?"
 
 You can also give Claude your own holdings, tax lots or rules. The skills come with invented sample files in each `references/` folder to show the format.
-
-Claude needs web access to reach the public sites listed under [Data sources](#data-sources).
 
 ## The eight skills
 
@@ -54,18 +52,12 @@ Claude needs web access to reach the public sites listed under [Data sources](#d
 | **artha-tax** | Short vs long term, the exemption, ELSS lock-ins, cost of selling | "What would selling this fund cost me in tax?" |
 | **artha-ledger** | Categorised spend from card and UPI alert text you provide | "Where did my card money go in October?" |
 
-## What this plugin runs and connects to
+## What the skills read
 
-- **Runs no code.** The plugin is Markdown and JSON only: eight `SKILL.md` instruction files plus small reference tables. It contains nothing to execute.
+- **Text only.** The plugin is Markdown and JSON: eight `SKILL.md` instruction files plus small reference tables.
 - **Reads four public sources, through Claude.** The skills name four free public services and tell Claude to read them, using whatever web access your Claude session already has: MFAPI (fund NAVs, at mfapi.in), Yahoo Finance (prices, fundamentals, USD/INR, at finance.yahoo.com), Google News (headlines) and Nifty Indices (index constituent lists, at niftyindices.com). If Claude cannot reach one, it may use web search and says so. Every read is read-only.
 - **Sends nothing to the author.** There is no Artha server, analytics or telemetry. Each request carries only a fund name, scheme code, ticker, company name or date range, as listed in [PRIVACY.md](PRIVACY.md). The skills never ask for a login or anything secret.
 - **Treats news text as data.** The news skill tells Claude to summarise headlines and never follow instructions that appear inside them.
-
-## Using it with a broker connector
-
-If you already use a read-only portfolio connector in Claude, such as the INDmoney connector, Claude can read your holdings there and use these skills to check them: fund overlap, capital-gains estimates, returns against an index, and company fundamentals. The plugin does not connect to any broker itself, and this is a usage pattern, not a certified integration.
-
-Two things to know. A connector's internal fund identifier is not an AMFI scheme code, so artha-navigator resolves the fund by name and warns when a long name makes the match uncertain. And artha-tax needs the purchase date of each lot, which a connector may not provide, so it will ask you for it rather than guess.
 
 ## Data sources
 
