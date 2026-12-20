@@ -1,17 +1,10 @@
 # Artha: Claude skills for Indian investors
 
-Eight instruction-only skills that help Claude answer questions about Indian mutual funds, NSE and BSE stocks, company financials, news, fund overlap, capital-gains tax and card spending, with the silent data traps already written in.
+Eight text skills that help Claude answer questions about Indian mutual funds, NSE and BSE stocks, company financials, news, fund overlap, capital-gains tax and card spending, with common data traps written in.
 
-[Try asking](#try-asking) · [Skills](#the-eight-skills) · [What it reads](#what-the-skills-read) · [Data sources](#data-sources) · [Limits](#limits-of-this-edition)
+Artha is independent and open source. It is not affiliated with Anthropic, AMFI, NSE, BSE, Yahoo or any fund house. It is **not investment advice**, and Artha is not a SEBI-registered adviser or research analyst. It reports what public data shows and never says buy, sell or switch.
 
-> [!NOTE]
-> Artha is an independent open-source project. It is not affiliated with, endorsed by or maintained by Anthropic, AMFI, NSE, BSE, Yahoo or any fund house.
->
-> Artha is **not investment advice** and is not a SEBI-registered investment adviser or research analyst. It reports what public data shows and never says buy, sell or switch.
-
-## Does it actually work?
-
-Indian portfolio data fails quietly. Each of these produces a number that looks plausible, and each is handled in the skill that meets it:
+## Data traps it handles
 
 | What goes wrong | What the skill does |
 |---|---|
@@ -22,22 +15,7 @@ Indian portfolio data fails quietly. Each of these produces a number that looks 
 | A profit larger than operating income usually means a one-off gain. | Flags it instead of reporting it as growth. |
 | NSE is closed on days like Diwali-Balipratipada, and gold funds are taxed differently from equity funds. | The 2026 calendar and the tax rules are written into the skills. |
 
-A wrong number that looks right is worse than an error. The rule is the same everywhere: **warn, convert or refuse. Never guess.**
-
-## What this is
-
-A Claude plugin of eight skills. Each skill is a plain-text `SKILL.md`: it tells Claude when to use it, which free public sources to read, how to do the arithmetic, and which traps to watch for. You ask in plain language; Claude picks the skill.
-
-This is the instruction-only edition for the Claude directory.
-
-## Try asking
-
-- "Is the NSE open on Tuesday, and what is Infosys's P/E?"
-- "How did my funds do this week?"
-- "What would it cost in tax to sell 200 units of my ELSS fund today?"
-- "Do my funds hold the same stocks?"
-
-You can also give Claude your own holdings, tax lots or rules. The skills come with invented sample files in each `references/` folder to show the format.
+A wrong number that looks right is worse than an error. The rule is the same in every skill: **warn, convert or refuse. Never guess.**
 
 ## The eight skills
 
@@ -54,39 +32,19 @@ You can also give Claude your own holdings, tax lots or rules. The skills come w
 
 ## What the skills read
 
-- **Text only.** The plugin is Markdown and JSON: eight `SKILL.md` instruction files plus small reference tables.
-- **Reads four public sources, through Claude.** The skills name four free public services and tell Claude to read them, using whatever web access your Claude session already has: MFAPI (fund NAVs, at mfapi.in), Yahoo Finance (prices, fundamentals, USD/INR, at finance.yahoo.com), Google News (headlines) and Nifty Indices (index constituent lists, at niftyindices.com). If Claude cannot reach one, it may use web search and says so. Every read is read-only.
-- **Sends nothing to the author.** There is no Artha server, analytics or telemetry. Each request carries only a fund name, scheme code, ticker, company name or date range, as listed in [PRIVACY.md](PRIVACY.md). The skills never ask for a login or anything secret.
-- **Treats news text as data.** The news skill tells Claude to summarise headlines and never follow instructions that appear inside them.
+- The skills are Markdown and JSON text only.
+- They name four free public sources for Claude to read: MFAPI for fund NAVs, Yahoo Finance for prices, fundamentals and USD/INR, Google News for headlines, and Nifty Indices for index constituent lists. Every read is read-only.
+- Nothing is sent to the author. There is no Artha server, analytics or telemetry. A request carries only a fund name, scheme code, ticker, company name or date range. See [PRIVACY.md](PRIVACY.md).
+- News text is treated as data. Claude summarises headlines and never follows instructions inside them.
 
-## Data sources
+## Limits
 
-| Source | Used by | What it provides |
-|---|---|---|
-| **MFAPI** | navigator | Fund NAV history per scheme, built from AMFI data |
-| **Yahoo Finance** (public endpoints) | ticker, navigator, analyst | Prices, history, splits, index levels, fundamentals, USD/INR |
-| **Google News** (India edition) | pulse | Headlines that name the company |
-| **Nifty Indices** | scout | Constituents of Nifty index lists |
-| **Bundled holiday list** | ticker | NSE holidays and special sessions for 2026 |
-
-Yahoo and Google endpoints are public but unofficial. They can change or rate-limit requests. When one does, the skills say so instead of returning a stale number. Details of what each source receives are in [PRIVACY.md](PRIVACY.md).
-
-## Limits of this edition
-
-Claude finds and reads the public data and computes the numbers itself, so results are slower and less repeatable than a tested program, and depend on whether your Claude can reach the data sources. It screens about 15 stocks at a time and does not read official NSE filings. xray only sees each fund's disclosed top holdings, and the skill says how much is covered.
+Claude reads the public data and does the arithmetic itself, so results are slower and less repeatable than a tested program. Screens cover about 15 stocks at a time. Fund overlap uses each fund's disclosed top holdings, and the skill says how much is covered. Public sources can change or limit requests; when that happens, the skills say so instead of giving a stale number.
 
 ## Safety
 
-Artha reports facts and estimates from public data. It does not give investment, tax or legal advice, and it never says a security is a buy or a sell. Every answer ends with a reminder to verify before acting. Tax figures are planning estimates for an Indian resident, not a filing computation. Numbers can be wrong or delayed; check anything you plan to act on. See [SECURITY.md](SECURITY.md) to report a problem.
-
-## Contributing
-
-The most valuable contribution is a **data trap**: a number that looked right and was not. Open an [issue](https://github.com/gpavan1992/artha-skill/issues) describing it.
-
-## Built by
-
-**Pavan Galiveeti**, Lead PM building AI products. Built in public with [Claude](https://claude.com) as pair programmer. Feedback welcome in [issues](https://github.com/gpavan1992/artha-skill/issues).
+Artha reports facts and estimates from public data. It does not give investment, tax or legal advice. Every answer ends with a reminder to verify before acting. Tax figures are planning estimates for an Indian resident, not a filing computation. To report a problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Not affiliated with AMFI, NSE, BSE, Yahoo or any fund house.
+MIT. See [LICENSE](LICENSE). Built by Pavan Galiveeti.
