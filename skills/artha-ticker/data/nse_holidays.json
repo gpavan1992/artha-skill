@@ -1,8 +1,8 @@
 {
   "segment": "NSE equity, equity derivatives and SLB",
   "hours_ist": {"pre_open": ["09:00", "09:08"], "normal": ["09:15", "15:30"]},
-  "updated": "2026-11-07",
-  "sources": ["bajajamc.com/knowledge-centre/nse-holidays", "stockgro.club/nse-holiday", "sharktrade.in/nse-holidays/2026"],
+  "updated": "2027-01-01",
+  "sources": ["bajajamc.com/knowledge-centre/nse-holidays", "stockgro.club/nse-holiday", "sharktrade.in/nse-holidays/2026", "2027: NSE circular NSE/CMTR/78111, 22 Dec 2026 (nsearchives.nseindia.com/content/circulars/CMTR78111.pdf)"],
   "years": {
     "2026": {
       "holidays": [
@@ -25,6 +25,23 @@
       ],
       "special_sessions": [
         {"date": "2026-11-08", "name": "Muhurat trading (Diwali Laxmi Pujan)", "timing": "announced by NSE circular"}
+      ]
+    },
+    "2027": {
+      "holidays": [
+        {"date": "2027-01-26", "name": "Republic Day"},
+        {"date": "2027-03-10", "name": "Id-Ul-Fitr (Ramadan Eid)"},
+        {"date": "2027-03-22", "name": "Holi"},
+        {"date": "2027-03-26", "name": "Good Friday"},
+        {"date": "2027-04-14", "name": "Dr. Baba Saheb Ambedkar Jayanti"},
+        {"date": "2027-04-15", "name": "Shri Ram Navami"},
+        {"date": "2027-04-19", "name": "Shri Mahavir Jayanti"},
+        {"date": "2027-05-17", "name": "Bakri Id"},
+        {"date": "2027-06-16", "name": "Muharram"},
+        {"date": "2027-10-29", "name": "Diwali Laxmi Pujan"}
+      ],
+      "special_sessions": [
+        {"date": "2027-10-29", "name": "Muhurat trading (Diwali Laxmi Pujan)", "timing": "announced by NSE circular"}
       ]
     }
   }

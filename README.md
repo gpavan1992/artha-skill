@@ -173,7 +173,7 @@ python3 skills/artha-tax/scripts/tax.py gains skills/artha-tax/lots.example.json
 <summary><b>Full skill reference</b></summary>
 
 - **`artha-navigator`** resolves any fund to its current AMFI scheme code, then gives 1W / 1M / 3M / 6M / 1Y / 3Y / 5Y returns and 1Y maximum drawdown, or the weekly value of a whole portfolio against the Nifty 50 or Nifty 500. Every week comes from a real NAV; nothing is estimated. Merged funds whose history stopped are rejected, and "Cumulative" is treated as Growth.
-- **`artha-ticker`** returns quotes, history and week-over-week moves, handles splits and bonuses with adjusted closes, and knows the NSE trading calendar in IST, including holidays and Muhurat sessions (2026 bundled).
+- **`artha-ticker`** returns quotes, history and week-over-week moves, handles splits and bonuses with adjusted closes, and knows the NSE trading calendar in IST, including holidays and Muhurat sessions (2026 and 2027 bundled).
 - **`artha-analyst`** reports annual and quarterly revenue, profit and operating margin, growth, diluted EPS, P/E, ROE, debt-to-equity and free cash flow. It converts US-dollar reporters such as Infosys at the day's rate and says so, flags bonus/split and one-off-profit traps, and skips metrics that do not apply to banks.
 - **`artha-pulse`** ranks news headlines that actually name the company, and adds official NSE announcements (results, dividends, orders, management changes, ratings) when you opt in with `--nse`. It remembers what you have seen, so repeat runs show only what is new.
 - **`artha-scout`** screens the Nifty 50/100/200/500, Next 50, Midcap 150, Smallcap 100 or your own list against JSON rules. It returns passes, near-misses (failing exactly one rule, with the gap) and failures with reasons.
@@ -252,7 +252,7 @@ Public data only. No account, no login, no API key.
 | **Google News** (India RSS) | pulse | Headlines that name the company |
 | **NSE index lists** | scout | Constituents of Nifty 50/100/200/500, Next 50, Midcap 150, Smallcap 100 |
 | **NSE corporate announcements** (opt-in) | pulse | Official filings, only with `--nse` |
-| **Bundled holiday list** | ticker | NSE holidays and special sessions for 2026. 2027 is added when NSE publishes it; until then the calendar says so |
+| **Bundled holiday list** | ticker | NSE holidays and special sessions for 2026 and 2027. 2028 is added when NSE publishes it; until then the calendar says so |
 
 Yahoo, Google and NSE endpoints are public but unofficial. They can change or rate-limit automated requests. When one does, the skills say so instead of returning a stale number. Confirm any date you plan around on [nseindia.com](https://www.nseindia.com).
 
@@ -358,7 +358,7 @@ Artha does not compete on a polished app. It competes on being right and showing
 
 - ✅ **v0.1** Fund NAVs and returns, NSE/BSE prices and 2026 calendar, financials with currency and bonus traps, company news with opt-in NSE filings, a screener over seven NSE indices, fund overlap, FY 2026-27 capital-gains estimates, spend parsing, plugin validation and live smoke tests
 - ⏳ **Claude plugin directory** Instruction-only edition submitted from the `directory` branch, in review
-- [ ] 2027 NSE holiday list, checked against NSE's circular
+- ✅ 2027 NSE holiday list, checked against NSE's circular
 - [ ] Price and rule alerts between runs
 - [ ] SIP-aware returns (XIRR) alongside the weekly portfolio series
 - [ ] Optional MCP connector so the same data works outside Claude Code

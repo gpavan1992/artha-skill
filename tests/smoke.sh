@@ -17,6 +17,7 @@ run xray               python3 "$S/artha-xray/scripts/overlap.py" "$S/artha-xray
 run tax-gains          python3 "$S/artha-tax/scripts/tax.py" gains "$S/artha-tax/lots.example.json" --slab 30
 run tax-harvest        python3 "$S/artha-tax/scripts/tax.py" harvest "$S/artha-tax/lots.example.json"
 run ledger             python3 "$S/artha-ledger/scripts/parse.py" "$S/artha-ledger/alerts.example.json"
+if python3 "$S/artha-ticker/scripts/prices.py" market --date 2027-01-26T11:00 | grep -q "Republic Day"; then echo "ok    ticker-2027-holidays"; else echo "FAIL  ticker-2027-holidays"; fail=1; fi
 echo '[{"asset":"Sample ELSS Fund","type":"elss","buy_date":"2023-12-31","units":1,"buy_price":10,"current_price":20}]' > "$W/lots.json"
 if python3 "$S/artha-tax/scripts/tax.py" lockin "$W/lots.json" --as-of 2026-12-30 | grep -q "locked until 2026-12-31"; then echo "ok    tax-month-end-lockin"; else echo "FAIL  tax-month-end-lockin"; fail=1; fi
 cat > "$W/alerts.json" <<'JSON'
